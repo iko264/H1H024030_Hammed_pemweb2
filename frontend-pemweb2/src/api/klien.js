@@ -1,14 +1,18 @@
 import axios from 'axios'
+import { baseURL, kunciApi } from './konfigurasi'
 
 const klien = axios.create({
-  baseURL: import.meta.env.VITE_API_FIBER,
+  baseURL: baseURL(),
   headers: {
     Accept: 'application/json',
     'Content-Type': 'application/json',
-    'X-Api-Key': import.meta.env.VITE_API_KEY,
   },
   timeout: 10000,
 })
+
+if (kunciApi()) {
+  klien.defaults.headers.common['X-Api-Key'] = kunciApi()
+}
 
 klien.interceptors.request.use((konfigurasi) => {
   const token = sessionStorage.getItem('token')

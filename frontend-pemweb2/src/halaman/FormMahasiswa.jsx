@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { simpanMahasiswa } from '../api/layananMahasiswa'
 import { ambilDaftarProgramStudi } from '../api/layananProgramStudi'
+import { susunGalatValidasi } from '../api/indeks'
 
 const awal = {
   program_studi_id: '',
@@ -77,15 +78,11 @@ export default function FormMahasiswa() {
       navigasi('/mahasiswa')
     } catch (galat) {
       if (galat.response) {
-        const status = galat.response.status
         const isi = galat.response.data
+        const petaGalat = susunGalatValidasi(galat)
 
-        if (status === 422 && Array.isArray(isi.galat)) {
-          const peta = {}
-          for (const item of isi.galat) {
-            peta[item.field] = item.pesan
-          }
-          setGalatPerField(peta)
+        if (petaGalat !== null) {
+          setGalatPerField(petaGalat)
           setPesanGalat(isi.pesan || 'Data yang dikirim tidak valid')
         } else if (isi && isi.pesan) {
           setPesanGalat(isi.pesan)
@@ -106,7 +103,7 @@ export default function FormMahasiswa() {
       {pesanGalat && <p className="pesan-galat">{pesanGalat}</p>}
       {sedangMemuat && <p>Memuat program studi</p>}
       <form onSubmit={tanganiKirim} noValidate>
-        <div className={`form-grup ${galatPerField.Nim ? 'form-grup-galat' : ''}`}>
+        <div className={`form-grup ${galatPerField.nim ? 'form-grup-galat' : ''}`}>
           <label htmlFor="nim">NIM</label>
           <input
             id="nim"
@@ -115,10 +112,10 @@ export default function FormMahasiswa() {
             value={bentuk.nim}
             onChange={tanganiUbah}
           />
-          {galatPerField.Nim && <p className="galat-field">{galatPerField.Nim}</p>}
+          {galatPerField.nim && <p className="galat-field">{galatPerField.nim}</p>}
         </div>
 
-        <div className={`form-grup ${galatPerField.Nama ? 'form-grup-galat' : ''}`}>
+        <div className={`form-grup ${galatPerField.nama ? 'form-grup-galat' : ''}`}>
           <label htmlFor="nama">Nama</label>
           <input
             id="nama"
@@ -127,10 +124,10 @@ export default function FormMahasiswa() {
             value={bentuk.nama}
             onChange={tanganiUbah}
           />
-          {galatPerField.Nama && <p className="galat-field">{galatPerField.Nama}</p>}
+          {galatPerField.nama && <p className="galat-field">{galatPerField.nama}</p>}
         </div>
 
-        <div className={`form-grup ${galatPerField.Email ? 'form-grup-galat' : ''}`}>
+        <div className={`form-grup ${galatPerField.email ? 'form-grup-galat' : ''}`}>
           <label htmlFor="email">Email</label>
           <input
             id="email"
@@ -139,10 +136,10 @@ export default function FormMahasiswa() {
             value={bentuk.email}
             onChange={tanganiUbah}
           />
-          {galatPerField.Email && <p className="galat-field">{galatPerField.Email}</p>}
+          {galatPerField.email && <p className="galat-field">{galatPerField.email}</p>}
         </div>
 
-        <div className={`form-grup ${galatPerField.ProgramStudiID ? 'form-grup-galat' : ''}`}>
+        <div className={`form-grup ${galatPerField.program_studi_id ? 'form-grup-galat' : ''}`}>
           <label htmlFor="program-studi">Program Studi</label>
           <select
             id="program-studi"
@@ -157,12 +154,12 @@ export default function FormMahasiswa() {
               </option>
             ))}
           </select>
-          {galatPerField.ProgramStudiID && (
-            <p className="galat-field">{galatPerField.ProgramStudiID}</p>
+          {galatPerField.program_studi_id && (
+            <p className="galat-field">{galatPerField.program_studi_id}</p>
           )}
         </div>
 
-        <div className={`form-grup ${galatPerField.Angkatan ? 'form-grup-galat' : ''}`}>
+        <div className={`form-grup ${galatPerField.angkatan ? 'form-grup-galat' : ''}`}>
           <label htmlFor="angkatan">Angkatan</label>
           <input
             id="angkatan"
@@ -171,12 +168,12 @@ export default function FormMahasiswa() {
             value={bentuk.angkatan}
             onChange={tanganiUbah}
           />
-          {galatPerField.Angkatan && (
-            <p className="galat-field">{galatPerField.Angkatan}</p>
+          {galatPerField.angkatan && (
+            <p className="galat-field">{galatPerField.angkatan}</p>
           )}
         </div>
 
-        <div className={`form-grup ${galatPerField.Ipk ? 'form-grup-galat' : ''}`}>
+        <div className={`form-grup ${galatPerField.ipk ? 'form-grup-galat' : ''}`}>
           <label htmlFor="ipk">IPK</label>
           <input
             id="ipk"
@@ -188,7 +185,7 @@ export default function FormMahasiswa() {
             value={bentuk.ipk}
             onChange={tanganiUbah}
           />
-          {galatPerField.Ipk && <p className="galat-field">{galatPerField.Ipk}</p>}
+          {galatPerField.ipk && <p className="galat-field">{galatPerField.ipk}</p>}
         </div>
 
         <div className="form-grup form-grup-sandi">

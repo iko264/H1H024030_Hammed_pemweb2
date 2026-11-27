@@ -17,6 +17,66 @@
   color: var(--text-h);
 }
 
+.form-grup select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-grup select:focus {
+  border-color: var(--accent);
+}
+
+.form-grup-sandi label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.form-grup-sandi input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.galat-field {
+  color: var(--danger);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.form-grup-galat input,
+.form-grup-galat select {
+  border-color: var(--danger);
+}
+
+.form-grup-galat label {
+  color: var(--danger);
+}
+
+.aksi-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.tombol-batal {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.tombol-batal:hover:not(:disabled) {
+  background: var(--bg);
+}
+
 .toolbar {
   display: flex;
   align-items: center;
@@ -31,6 +91,66 @@
 .pesan-galat {
   color: var(--danger);
   margin: 12px 0;
+}
+
+.pesan-sukses {
+  color: #15803d;
+  margin: 12px 0;
+}
+
+.tombol-hapus {
+  padding: 6px 12px;
+  font-size: 14px;
+  background: var(--danger);
+}
+
+.tombol-hapus:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.dialog-lapis {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.dialog-kotak {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: rgba(0, 0, 0, 0.25) 0 20px 40px;
+}
+
+.dialog-kotak h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.dialog-kotak p {
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.dialog-aksi {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.tombol-bahaya {
+  background: var(--danger);
+}
+
+.tombol-bahaya:hover:not(:disabled) {
+  background: #b91c1c;
 }
 
 .paginasi {

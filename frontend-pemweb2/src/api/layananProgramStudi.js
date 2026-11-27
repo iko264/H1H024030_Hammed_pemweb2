@@ -1,6 +1,5 @@
-import klien from './klien'
+import { ambilDaftarProgramStudi as delegasi } from './indeks'
 
-export async function ambilDaftarProgramStudi() {
-  const respons = await klien.get('/program-studi')
-  return respons.data
+export function ambilDaftarProgramStudi() {
+  return delegasi()
 }

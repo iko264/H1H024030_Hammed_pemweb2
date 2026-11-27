@@ -1,21 +1,22 @@
-import klien from './klien'
+import {
+  ambilDaftarMahasiswa as delegasiDaftar,
+  ambilDetailMahasiswa as delegasiDetail,
+  simpanMahasiswa as delegasiSimpan,
+  hapusMahasiswa as delegasiHapus,
+} from './indeks'
 
-export async function ambilDaftarMahasiswa(parameter) {
-  const respons = await klien.get('/mahasiswa', { params: parameter })
-  return respons.data
+export function ambilDaftarMahasiswa(parameter) {
+  return delegasiDaftar(parameter)
 }
 
-export async function ambilDetailMahasiswa(id) {
-  const respons = await klien.get(`/mahasiswa/${id}`)
-  return respons.data
+export function ambilDetailMahasiswa(id) {
+  return delegasiDetail(id)
 }
 
-export async function simpanMahasiswa(data) {
-  const respons = await klien.post('/mahasiswa', data)
-  return respons.data
+export function simpanMahasiswa(data) {
+  return delegasiSimpan(data)
 }
 
-export async function hapusMahasiswa(id) {
-  const respons = await klien.delete(`/mahasiswa/${id}`)
-  return respons.data
+export function hapusMahasiswa(id) {
+  return delegasiHapus(id)
 }

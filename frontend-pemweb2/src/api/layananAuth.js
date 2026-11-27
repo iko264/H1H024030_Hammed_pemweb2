@@ -1,19 +1,13 @@
-import klien from './klien'
+import { login as delegasiLogin, ambilProfil as delegasiProfil, logout as delegasiLogout } from './indeks'
 
-export async function login(email, kataSandi) {
-  const respons = await klien.post('/auth/login', {
-    email: email,
-    kata_sandi: kataSandi,
-  })
-  return respons.data
+export function login(email, kataSandi) {
+  return delegasiLogin(email, kataSandi)
 }
 
-export async function ambilProfil() {
-  const respons = await klien.get('/auth/profil')
-  return respons.data
+export function ambilProfil() {
+  return delegasiProfil()
 }
 
-export async function logout() {
-  const respons = await klien.post('/auth/logout')
-  return respons.data
+export function logout() {
+  return delegasiLogout()
 }

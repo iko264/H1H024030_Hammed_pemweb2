@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'peran.admin' => \App\Http\Middleware\PeranAdmin::class,
+            'ability' => \App\Http\Middleware\KemampuanToken::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
