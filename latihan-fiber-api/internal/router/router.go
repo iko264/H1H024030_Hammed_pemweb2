@@ -31,4 +31,6 @@ func Daftarkan(app *fiber.App) {
 	mahasiswa.Post("/", handler.BuatMahasiswa, middleware.HanyaPeran("admin", "dosen"))
 	mahasiswa.Put("/:id", handler.PerbaruiMahasiswa, middleware.HanyaPeran("admin", "dosen"))
 	mahasiswa.Delete("/:id", handler.HapusMahasiswa, middleware.HanyaPeran("admin"))
+
+	terlindungi.Get("/program-studi", handler.DaftarProgramStudi)
 }
